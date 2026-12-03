@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Profile</title>
+<style>
+  /* Element selector */
+  body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #faf5f5;
+      color: #292524;
+      margin: 0;
+      padding: 20px;
+  }
+
+  /* Element selector */
+  h1 {
+      background-color: #7f1d1d;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin: 0 0 20px 0;
+      border-radius: 10px;
+  }
+
+  /* Group selector */
+  h2, h3 { color: #7f1d1d; }
+
+  /* Layout */
+  .layout { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+
+  /* Class selector */
+  .profile, .lesson {
+      background-color: white;
+      padding: 20px;
+      border: 2px solid #fda4af;
+      border-radius: 10px;
+  }
+
+  /* ID selector */
+  #student-name { color: #0f766e; text-align: center; }
+
+  /* Descendant selector */
+  .profile p { font-size: 16px; line-height: 1.6; margin: 6px 0; }
+
+  /* Element + class selector */
+  img.photo {
+      display: block;
+      width: 130px;
+      height: 130px;
+      margin: 0 auto 10px auto;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      border: 4px solid #fda4af;
+  }
+
+  /* Attribute selectors */
+  input[type="email"] {
+      width: 100%;
+      padding: 8px;
+      background-color: #fef9c3;
+      border: 1px solid #a8a29e;
+      box-sizing: border-box;
+  }
+  a[href^="https"] { color: #0f766e; font-weight: bold; }
+
+  /* Child selector */
+  .skills > li { margin-bottom: 4px; }
+
+  /* Selector summary table */
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  th, td { border: 1px solid #a8a29e; padding: 6px 10px; text-align: left; font-size: 15px; }
+  th { background-color: #7f1d1d; color: white; }
+
+  /* Specificity demonstration */
+  .lesson p { padding: 8px; margin: 8px 0; background-color: #fafaf9; }
+  p { color: #1d4ed8; }              /* element selector: lowest */
+  .strong-rule { color: #dc2626; }   /* class selector: higher */
+  #winner { color: #7e22ce; }        /* ID selector: highest here */
+
+  /* Inheritance demonstration */
+  .inherit {
+      color: #134e4a;
+      font-family: Georgia, serif;
+      font-size: 17px;
+      border: 1px dashed #a8a29e;
+      padding: 10px 15px;
+  }
+  .inherit .override { color: #c2410c; }   /* child overrides the inherited colour */
+
+  footer { text-align: center; margin-top: 20px; color: #57534e; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Student Profile</h1>
+</header>
+<main class="layout">
+  <section class="profile">
+    <img class="photo" src="IMG_20241011_100533.jpg" alt="Yashneet">
+    <h2 id="student-name">Yashneet</h2>
+    <p><strong>Roll Number:</strong> 2610990521</p>
+    <p><strong>Course:</strong> B.E. CSE</p>
+    <p><strong>University:</strong> Chitkara University</p>
+    <h3>Skills</h3>
+    <ul class="skills">
+      <li>HTML5</li>
+      <li>CSS3</li>
+      <li>C Programming</li>
+    </ul>
+    <h3>Contact Information</h3>
+    <input type="email" value="Yashneet@example.com" readonly>
+    <p><a href="https://www.chitkara.edu.in" target="_blank">University Website</a></p>
+  </section>
+
+  <section class="lesson">
+    <h2>Specificity</h2>
+    <p>Element selector: blue (lowest specificity).</p>
+    <p class="strong-rule">Class selector: red (beats the element selector).</p>
+    <p id="winner" class="strong-rule">ID selector: purple (beats class and element).</p>
+
+    <h2>Inheritance</h2>
+    <div class="inherit">
+      This text gets its colour and font from the parent div.
+      <ul>
+        <li>This list item inherits the same colour and font.</li>
+        <li class="override">This item overrides the inherited colour.</li>
+      </ul>
+    </div>
+
+    <h2>Selectors Used</h2>
+    <table>
+      <tr><th>Type</th><th>Example</th></tr>
+      <tr><td>Element</td><td>body, h1, p</td></tr>
+      <tr><td>Class</td><td>.profile, .strong-rule</td></tr>
+      <tr><td>ID</td><td>#student-name, #winner</td></tr>
+      <tr><td>Attribute</td><td>input[type="email"], a[href^="https"]</td></tr>
+      <tr><td>Combined</td><td>.profile p, .skills &gt; li, img.photo, h2, h3</td></tr>
+    </table>
+  </section>
+</main>
+<footer>
+  <p>&copy; 2026 Student Profile | IWT Practical</p>
+</footer>
+</body>
+</html>

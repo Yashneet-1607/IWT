@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Cafe - Food Menu</title>
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #faf5f5;
+      margin: 0;
+      padding: 20px;
+  }
+
+  /* Header: flex row, content at both ends, centred vertically */
+  header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background-color: #7f1d1d;
+      color: white;
+      border-radius: 10px;
+  }
+  header h1 { margin: 0; font-size: 27px; }
+  header p  { margin: 0; color: #fecdd3; }
+
+  /* Navigation: flex row with equal gaps */
+  nav {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 15px 0;
+  }
+  nav a {
+      padding: 8px 22px;
+      background-color: #9f1239;
+      color: white;
+      text-decoration: none;
+      border-radius: 20px;
+      font-weight: 600;
+  }
+
+  /* Menu: wrapping flex row */
+  .menu {
+      display: flex;
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 20px;
+  }
+
+  /* Each dish grows, shrinks and starts at 250px */
+  .dish {
+      flex: 1 1 250px;
+      display: flex;
+      flex-direction: column;          /* content stacked vertically */
+      justify-content: space-between;
+      background-color: white;
+      padding: 18px;
+      border-radius: 10px;
+      border-top: 6px solid #9f1239;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  .dish.veg    { border-top-color: #16a34a; }
+  .dish.nonveg { border-top-color: #b91c1c; }
+  .dish h3 { margin: 0 0 6px 0; color: #7f1d1d; }
+  .dish p  { margin: 0 0 15px 0; color: #57534e; line-height: 1.4; }
+
+  /* Price and button on one line */
+  .bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+  }
+  .price { font-size: 20px; font-weight: bold; color: #166534; }
+  .bottom button {
+      padding: 8px 18px;
+      border: none;
+      border-radius: 5px;
+      background-color: #9f1239;
+      color: white;
+      cursor: pointer;
+  }
+
+  footer {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background-color: #7f1d1d;
+      color: white;
+      border-radius: 10px;
+  }
+  footer p { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Campus Cafe - Food Menu</h1>
+    <p>Fresh meals at student-friendly prices</p>
+  </div>
+  <p>Open: 8 AM - 9 PM</p>
+</header>
+
+<nav>
+  <a href="#">All</a>
+  <a href="#">Breakfast</a>
+  <a href="#">Snacks</a>
+  <a href="#">Meals</a>
+  <a href="#">Drinks</a>
+</nav>
+
+<main class="menu">
+  <div class="dish veg">
+    <div><h3>Paneer Wrap</h3><p>Soft wrap stuffed with grilled paneer, onion and mint sauce.</p></div>
+    <div class="bottom"><span class="price">Rs. 85</span><button>Add</button></div>
+  </div>
+  <div class="dish veg">
+    <div><h3>Poha</h3><p>Light flattened rice with peanuts, curry leaves and lemon.</p></div>
+    <div class="bottom"><span class="price">Rs. 40</span><button>Add</button></div>
+  </div>
+  <div class="dish veg">
+    <div><h3>Rajma Chawal</h3><p>Slow-cooked kidney beans served with steamed rice and salad.</p></div>
+    <div class="bottom"><span class="price">Rs. 95</span><button>Add</button></div>
+  </div>
+  <div class="dish nonveg">
+    <div><h3>Chicken Roll</h3><p>Spiced chicken strips rolled with onions and green chutney.</p></div>
+    <div class="bottom"><span class="price">Rs. 120</span><button>Add</button></div>
+  </div>
+  <div class="dish veg">
+    <div><h3>Veg Hakka Noodles</h3><p>Wok-tossed noodles with crunchy vegetables and soy sauce.</p></div>
+    <div class="bottom"><span class="price">Rs. 90</span><button>Add</button></div>
+  </div>
+  <div class="dish nonveg">
+    <div><h3>Egg Bhurji Pav</h3><p>Scrambled eggs with tomato and spices, served with buttered pav.</p></div>
+    <div class="bottom"><span class="price">Rs. 65</span><button>Add</button></div>
+  </div>
+  <div class="dish veg">
+    <div><h3>Masala Chai</h3><p>Hot milk tea brewed with ginger and cardamom.</p></div>
+    <div class="bottom"><span class="price">Rs. 20</span><button>Add</button></div>
+  </div>
+  <div class="dish veg">
+    <div><h3>Mango Lassi</h3><p>Thick chilled yoghurt drink blended with ripe mango.</p></div>
+    <div class="bottom"><span class="price">Rs. 50</span><button>Add</button></div>
+  </div>
+</main>
+
+<footer>
+  <p>&copy; 2026 Campus Cafe | Page by Aadhya Singh (2610990463)</p>
+  <p>Green border: Vegetarian | Red border: Non-vegetarian</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #faf5f5; margin: 0; padding: 20px; }
+  h1 { background: #7f1d1d; color: white; text-align: center; padding: 24px;
+       border-radius: 10px; margin: 0 0 20px; font-size: 29px; }
+  .columns { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  fieldset { background: white; border: 1px solid #e5b4bc; border-radius: 8px; padding: 20px; }
+  legend { color: #9f1239; font-weight: bold; font-size: 18px; padding: 0 8px; }
+  .field { margin-bottom: 14px; }
+  label { display: block; font-weight: 600; margin-bottom: 5px; }
+  input[type="text"], input[type="password"], input[type="date"], select, textarea {
+    width: 100%; padding: 9px; border: 1px solid #a8a29e; border-radius: 5px;
+    box-sizing: border-box; font-size: 15px; }
+  .choice label { display: inline; font-weight: normal; margin-right: 12px; }
+  .actions { text-align: center; margin-top: 20px; }
+  .actions button, .actions input { padding: 10px 28px; border: none; border-radius: 5px;
+    font-size: 15px; cursor: pointer; margin: 0 6px; background: #9f1239; color: white; }
+  .actions .grey { background: #6b7280; }
+</style>
+</head>
+<body>
+<h1>Student Registration Form</h1>
+<form action="#" method="post">
+  <div class="columns">
+    <fieldset>
+      <legend>Personal Details</legend>
+      <div class="field">
+        <label for="fname">Full Name:</label>
+        <input type="text" id="fname" name="fname" placeholder="Enter your full name">
+      </div>
+      <div class="field">
+        <label for="mail">E-mail:</label>
+        <input type="text" id="mail" name="mail" placeholder="name@example.com">
+      </div>
+      <div class="field">
+        <label for="pass">Password:</label>
+        <input type="password" id="pass" name="pass">
+      </div>
+      <div class="field">
+        <label for="birth">Date of Birth:</label>
+        <input type="date" id="birth" name="birth">
+      </div>
+      <div class="field choice">
+        <label>Gender:</label>
+        <input type="radio" id="g1" name="gender" value="Female">
+        <label for="g1">Female</label>
+        <input type="radio" id="g2" name="gender" value="Male">
+        <label for="g2">Male</label>
+        <input type="radio" id="g3" name="gender" value="Other">
+        <label for="g3">Other</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Academic Details</legend>
+      <div class="field">
+        <label for="branch">Programme:</label>
+        <select id="branch" name="branch">
+          <option value="">-- Choose Programme --</option>
+          <option value="cse">B.E. Computer Science &amp; Engineering</option>
+          <option value="ece">B.E. Electronics &amp; Communication</option>
+          <option value="civil">B.E. Civil Engineering</option>
+        </select>
+      </div>
+      <div class="field choice">
+        <label>Hobbies:</label>
+        <input type="checkbox" id="h1" name="hobby" value="Coding">
+        <label for="h1">Coding</label>
+        <input type="checkbox" id="h2" name="hobby" value="Reading">
+        <label for="h2">Reading</label>
+        <input type="checkbox" id="h3" name="hobby" value="Music">
+        <label for="h3">Music</label>
+      </div>
+      <div class="field">
+        <label for="addr">Address:</label>
+        <textarea id="addr" name="addr" rows="6" placeholder="Enter your full address"></textarea>
+      </div>
+    </fieldset>
+  </div>
+  <div class="actions">
+    <button type="submit">Submit</button>
+    <input class="grey" type="reset" value="Reset">
+    <button class="grey" type="button">Cancel</button>
+  </div>
+</form>
+</body>
+</html>

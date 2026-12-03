@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accessible Student Portal</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #faf5f5; margin: 0; padding: 20px; line-height: 1.5; }
+  /* The skip link is hidden until it gets keyboard focus */
+  .skip { position: absolute; left: -999px; background: #fde047; color: #000; padding: 10px; font-weight: bold; }
+  .skip:focus { left: 20px; top: 10px; }
+  a:focus, input:focus, select:focus, textarea:focus, button:focus {
+    outline: 3px solid #f59e0b; outline-offset: 2px; }
+  header { background: #7f1d1d; color: white; padding: 24px; border-radius: 10px; text-align: center; }
+  header h1 { margin: 0; }
+  nav { display: flex; justify-content: center; gap: 35px; background: #9f1239;
+        padding: 12px; border-radius: 8px; margin: 15px 0; }
+  nav a { color: white; font-weight: bold; }
+  .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+  section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  h2 { color: #7f1d1d; margin-top: 0; }
+  .campus { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+  .campus img { width: 100%; border-radius: 8px; }
+  fieldset { border: 1px solid #78716c; border-radius: 8px; margin-bottom: 15px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  label { font-weight: 600; }
+  input[type="text"], input[type="email"], select, textarea {
+    width: 100%; padding: 9px; border: 1px solid #44403c; border-radius: 5px;
+    box-sizing: border-box; font-size: 16px; margin-top: 4px; }
+  small { color: #44403c; }
+  button { padding: 10px 28px; border: none; border-radius: 5px; background: #9f1239;
+           color: white; font-size: 16px; cursor: pointer; }
+  footer { background: #7f1d1d; color: white; text-align: center; padding: 14px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<!-- Skip link: first item reached with the Tab key -->
+<a class="skip" href="#content">Skip to main content</a>
+<header>
+  <h1>Chitkara Student Portal</h1>
+</header>
+<nav aria-label="Primary navigation">
+  <a href="#content" aria-current="page">Home</a>
+  <a href="#about-campus">Campus</a>
+  <a href="#help-form">Help Desk</a>
+</nav>
+<div class="layout">
+  <main id="content">
+    <section aria-labelledby="about-campus">
+      <h2 id="about-campus">Our Campus</h2>
+      <div class="campus">
+        <img src="campus.jpg" alt="Illustration of the Chitkara University campus in green and blue">
+        <p>
+          The campus has smart classrooms, a central library and sports grounds.
+          <a href="https://www.chitkara.edu.in" target="_blank" rel="noopener">Visit the university website (opens in a new tab)</a>
+        </p>
+      </div>
+    </section>
+    <section aria-labelledby="help-title">
+      <h2 id="help-title">Help Desk</h2>
+      <p id="req-note">Fields marked * are required. The browser will announce an error if one is left empty.</p>
+      <form id="help-form" action="#" method="post" aria-describedby="req-note">
+        <fieldset>
+          <legend>Your Details</legend>
+          <div class="two">
+            <p>
+              <label for="person">Full name *</label><br>
+              <input type="text" id="person" name="person" required aria-required="true" autocomplete="name">
+            </p>
+            <p>
+              <label for="address">E-mail address *</label><br>
+              <input type="email" id="address" name="address" required aria-required="true"
+                     aria-describedby="address-hint" autocomplete="email"><br>
+              <small id="address-hint">Example: name@example.com</small>
+            </p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>How should we reply?</legend>
+          <input type="radio" id="r-mail" name="reply" value="mail" checked>
+          <label for="r-mail">E-mail</label>
+          <input type="radio" id="r-call" name="reply" value="call">
+          <label for="r-call">Phone call</label>
+        </fieldset>
+        <p>
+          <label for="dept">Department</label><br>
+          <select id="dept" name="dept">
+            <option>Computer Science &amp; Engineering</option>
+            <option>Electronics &amp; Communication</option>
+          </select>
+        </p>
+        <p>
+          <label for="issue">Describe your issue *</label><br>
+          <textarea id="issue" name="issue" rows="4" required aria-required="true"
+                    aria-describedby="issue-hint"></textarea><br>
+          <small id="issue-hint">Please enter at least 10 characters.</small>
+        </p>
+        <p><button type="submit">Send Request</button></p>
+      </form>
+    </section>
+  </main>
+  <aside aria-label="Accessibility features">
+    <section>
+      <h2>Accessibility Features</h2>
+      <ul>
+        <li>Skip link for keyboard users</li>
+        <li>Semantic header, nav, main, aside, footer</li>
+        <li>Descriptive alt text on images</li>
+        <li>Every field has a linked label</li>
+        <li>Clear visible focus outline</li>
+      </ul>
+    </section>
+  </aside>
+</div>
+<footer>
+  <p>&copy; 2026 Chitkara University</p>
+</footer>
+</body>
+</html>

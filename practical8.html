@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chitkara Student Portal</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #faf5f5; margin: 0; padding: 20px; }
+  header { background: #7f1d1d; color: white; padding: 24px; border-radius: 10px; text-align: center; }
+  header h1 { margin: 0 0 6px; }
+  header p { margin: 0; color: #fecdd3; }
+  nav { display: flex; justify-content: center; gap: 35px; background: #9f1239;
+        padding: 12px; border-radius: 8px; margin: 15px 0; }
+  nav a { color: white; text-decoration: none; font-weight: 600; }
+  nav a:hover { text-decoration: underline; }
+  .layout { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; align-items: start; }
+  section { background: white; padding: 20px; border-radius: 8px; margin-bottom: 20px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  h2 { color: #7f1d1d; margin-top: 0; border-bottom: 2px solid #fecdd3; padding-bottom: 6px; }
+  .alert { padding: 12px; border-radius: 6px; border-left: 5px solid; margin: 10px 0; }
+  .info { background: #e0f2fe; border-color: #0284c7; }
+  .warn { background: #fef3c7; border-color: #d97706; }
+  label { font-weight: 600; }
+  input[type="text"], input[type="email"], select, textarea {
+    width: 100%; padding: 9px; border: 1px solid #a8a29e; border-radius: 5px;
+    box-sizing: border-box; font-size: 15px; margin-top: 4px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+  small { color: #57534e; }
+  button { padding: 10px 24px; border: none; border-radius: 5px; background: #9f1239;
+           color: white; font-size: 15px; cursor: pointer; margin-right: 8px; }
+  button[type="reset"] { background: #6b7280; }
+  footer { background: #7f1d1d; color: white; text-align: center; padding: 14px; border-radius: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Chitkara Student Portal</h1>
+  <p>Aadhya Singh | Roll No. 2610990463 | G11</p>
+</header>
+<nav aria-label="Main menu">
+  <a href="#home">Home</a>
+  <a href="#notices">Notices</a>
+  <a href="#feedback">Feedback</a>
+  <a href="#contact">Contact</a>
+</nav>
+<div class="layout">
+  <main>
+    <section id="home">
+      <h2>Welcome, Aadhya Singh</h2>
+      <p>View the latest notices and share your feedback with the department from one place.</p>
+      <div class="alert info"><strong>Info:</strong> Mid-semester examinations start on 14 December.</div>
+    </section>
+    <section id="notices">
+      <h2>Notices</h2>
+      <ul>
+        <li>The library will stay open until 9 PM during examinations.</li>
+        <li>Last date to pay the semester fee: 10 December.</li>
+      </ul>
+      <div class="alert warn"><strong>Warning:</strong> Fees paid after the last date include a late charge.</div>
+    </section>
+    <section id="feedback">
+      <h2>Share Your Feedback</h2>
+      <p>Fields marked * are mandatory. The browser shows a message if a required field is empty or incorrect.</p>
+      <form action="thanks.html" method="get">
+        <div class="two">
+          <p>
+            <label for="name">Name *</label><br>
+            <input type="text" id="name" name="name" required placeholder="Your full name">
+          </p>
+          <p>
+            <label for="mail">E-mail *</label><br>
+            <input type="email" id="mail" name="mail" required placeholder="name@example.com"><br>
+            <small>Used only to reply to your feedback.</small>
+          </p>
+        </div>
+        <p>
+          <label for="topic">Topic</label><br>
+          <select id="topic" name="topic">
+            <option>Academics</option>
+            <option>Library</option>
+            <option>Transport</option>
+          </select>
+        </p>
+        <p>
+          <label for="note">Your Feedback *</label><br>
+          <textarea id="note" name="note" rows="4" required minlength="10"></textarea><br>
+          <small>Write at least 10 characters.</small>
+        </p>
+        <p>
+          <button type="submit">Send Feedback</button>
+          <button type="reset">Clear</button>
+        </p>
+      </form>
+    </section>
+  </main>
+  <aside>
+    <section>
+      <h2>Quick Links</h2>
+      <ul>
+        <li><a href="https://www.chitkara.edu.in" target="_blank">University Website</a></li>
+        <li><a href="#notices">Latest Notices</a></li>
+        <li><a href="#feedback">Give Feedback</a></li>
+      </ul>
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Help Desk: <a href="mailto:helpdesk@example.com">helpdesk@example.com</a></p>
+      <p>Timings: Monday to Saturday, 9 AM to 5 PM</p>
+    </section>
+  </aside>
+</div>
+<footer>
+  <p>&copy; 2026 Chitkara University | Student Portal</p>
+</footer>
+</body>
+</html>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feedback Received</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; background: #faf5f5; margin: 0; padding: 20px; }
+  .card { max-width: 680px; margin: 60px auto; background: white; padding: 30px; text-align: center;
+          border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); }
+  h1 { color: #7f1d1d; }
+  .ok { background: #dcfce7; border-left: 5px solid #16a34a; padding: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Thank You!</h1>
+  <p class="ok"><strong>Success:</strong> We have received your feedback.</p>
+  <p><a href="portal.html">Return to the portal</a></p>
+</div>
+</body>
+</html>

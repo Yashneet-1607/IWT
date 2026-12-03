@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Campus Store - Product Cards</title>
+<style>
+  /* width and height include padding and border */
+  * { box-sizing: border-box; }
+
+  body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #faf5f5;
+      margin: 0;
+      padding: 20px;
+  }
+
+  h1 {
+      background-color: #7f1d1d;
+      color: white;
+      text-align: center;
+      padding: 24px;
+      margin: 0 0 20px 0;
+      border-radius: 10px;
+  }
+
+  h2 { color: #7f1d1d; margin: 25px 0 12px 0; }
+
+  /* Row of cards */
+  .row { display: flex; gap: 20px; }
+
+  /* Card: width, height, margin, padding, border and background */
+  .card {
+      width: 32%;
+      min-height: 310px;
+      margin: 0 auto 20px auto;
+      padding: 20px;
+      border: 2px solid #9f1239;
+      border-radius: 12px;
+      background-color: #ffffff;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .card .thumb {
+      height: 105px;
+      margin-bottom: 14px;
+      padding-top: 38px;
+      border-radius: 6px;
+      background-color: #fecdd3;
+      color: #7f1d1d;
+      font-weight: bold;
+      text-align: center;
+  }
+
+  .card h3 { margin: 0 0 8px 0; color: #9f1239; }
+  .card p { margin: 0 0 12px 0; line-height: 1.4; }
+  .price { font-size: 20px; font-weight: bold; color: #166534; }
+
+  .card a {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 8px 18px;
+      border: 2px solid #9f1239;
+      border-radius: 5px;
+      background-color: #9f1239;
+      color: white;
+      text-decoration: none;
+  }
+
+  /* Each card has its own border and background */
+  .card.book    { border-color: #9f1239; }
+  .card.kit     { border-color: #0f766e; background-color: #f0fdfa; }
+  .card.kit .thumb { background-color: #99f6e4; color: #134e4a; }
+  .card.print   { border-color: #b45309; background-color: #fffbeb; border-style: dashed; }
+  .card.print .thumb { background-color: #fde68a; color: #78350f; }
+
+  /* box-sizing demonstration: same width, padding and border */
+  .compare { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+  .box {
+      width: 300px;
+      padding: 20px;
+      border: 8px solid #7f1d1d;
+      margin: 10px;
+      background-color: #ffe4e6;
+      text-align: center;
+  }
+  .content-box { box-sizing: content-box; }   /* total width = 300 + 40 + 16 = 356px */
+  .border-box  { box-sizing: border-box; }    /* total width = 300px */
+  .spaced      { box-sizing: border-box; margin: 40px 10px 10px 10px; background-color: #fef3c7; }
+
+  footer {
+      margin-top: 20px;
+      padding: 15px;
+      background-color: #7f1d1d;
+      color: white;
+      text-align: center;
+      border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+<h1>Campus Store - Products and Services</h1>
+
+<h2>Product and Service Cards</h2>
+<div class="row">
+  <div class="card book">
+    <div class="thumb">Book</div>
+    <h3>HTML and CSS Handbook</h3>
+    <p>Step-by-step guide to HTML5 and CSS3 with exercises for practice.</p>
+    <span class="price">Rs. 399</span><br>
+    <a href="#">Buy Now</a>
+  </div>
+  <div class="card kit">
+    <div class="thumb">Stationery</div>
+    <h3>Lab Record Kit</h3>
+    <p>Practical sheets, index pages, a cover sheet and a sturdy file folder.</p>
+    <span class="price">Rs. 150</span><br>
+    <a href="#">Buy Now</a>
+  </div>
+  <div class="card print">
+    <div class="thumb">Service</div>
+    <h3>Print and Binding</h3>
+    <p>Quick black-and-white or colour printing with spiral binding at the store.</p>
+    <span class="price">Rs. 3 / page</span><br>
+    <a href="#">Order Now</a>
+  </div>
+</div>
+
+<h2>box-sizing: content-box vs border-box</h2>
+<div class="compare">
+  <div class="box content-box">content-box<br>300px + padding + border = 356px</div>
+  <div class="box border-box">border-box<br>300px including padding and border</div>
+  <div class="box spaced">margin<br>40px of extra space above this box</div>
+</div>
+
+<footer>
+  <p>&copy; 2026 Campus Store | Page by Aadhya Singh (2610990463)</p>
+</footer>
+</body>
+</html>

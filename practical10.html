@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Styling | Yashneet</title>
+<!-- External CSS -->
+<link rel="stylesheet" href="style.css">
+<!-- Internal CSS -->
+<style>
+  /* Element selector */
+  h2 {
+      color: #7f1d1d;
+      border-bottom: 2px solid #fecdd3;
+      padding-bottom: 6px;
+  }
+  /* Class selector */
+  .note {
+      background-color: #fef9c3;
+      padding: 10px;
+      border-left: 5px solid #ca8a04;
+  }
+  /* ID selector */
+  #page-title {
+      text-align: center;
+      color: white;
+  }
+  /* Layout helpers */
+  .triple { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .palette { display: flex; gap: 15px; }
+  .chip { flex: 1; padding: 25px 10px; text-align: center; color: white; border-radius: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="page-title" style="font-family: Georgia, serif;">Getting Started with CSS</h1>
+  <p style="text-align: center; color: #fecdd3;">
+    Prepared by Yashneet (Roll No. 2610990521)
+  </p>
+</header>
+
+<main>
+  <section>
+    <h2>1. What is CSS?</h2>
+    <p>
+      CSS means Cascading Style Sheets. It controls the colours, spacing and
+      layout of HTML elements. Each rule contains a selector and a block of
+      property: value declarations.
+    </p>
+  </section>
+
+  <section>
+    <h2>2. Three Ways to Add CSS</h2>
+    <div class="triple">
+      <article>
+        <h3>Inline CSS</h3>
+        <p style="color: #b91c1c; font-size: 17px;">
+          This text is styled with the style attribute written directly
+          on the element.
+        </p>
+      </article>
+      <article>
+        <h3>Internal CSS</h3>
+        <p class="note">
+          This text is styled by a rule placed inside the style element
+          in the head section.
+        </p>
+      </article>
+      <article>
+        <h3>External CSS</h3>
+        <p class="external">
+          This text is styled by a rule stored in the separate file style.css.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Colour Formats</h2>
+    <div class="palette">
+      <div class="chip" style="background-color: darkslateblue;">Name: darkslateblue</div>
+      <div class="chip" style="background-color: #0f766e;">Hex: #0f766e</div>
+      <div class="chip" style="background-color: rgb(190, 18, 60);">RGB: rgb(190, 18, 60)</div>
+      <div class="chip" style="background-color: hsl(30, 90%, 40%);">HSL: hsl(30, 90%, 40%)</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>4. Units and Typography</h2>
+    <div class="triple">
+      <article>
+        <h3>Size units</h3>
+        <p style="font-size: 15px;">15px - pixels (absolute)</p>
+        <p style="font-size: 1.1em;">1.1em - relative to parent</p>
+        <p style="font-size: 1.3rem;">1.3rem - relative to root</p>
+      </article>
+      <article>
+        <h3>Font families</h3>
+        <p style="font-family: Georgia, serif;">Georgia - serif</p>
+        <p style="font-family: Verdana, sans-serif;">Verdana - sans-serif</p>
+        <p style="font-family: 'Courier New', monospace;">Courier New - monospace</p>
+      </article>
+      <article>
+        <h3>Text effects</h3>
+        <p style="text-transform: capitalize; letter-spacing: 1px;">capitalised text here</p>
+        <p style="text-decoration: line-through; font-style: italic;">Strike and italic</p>
+        <p style="text-align: right; font-weight: bold;">Right-aligned bold</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p class="footer-text">&copy; 2026 | Chitkara University | Introduction to Web Technologies</p>
+</footer>
+</body>
+</html>
