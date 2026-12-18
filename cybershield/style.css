@@ -1,0 +1,144 @@
+/* ============ 1. Reset and base styles ============ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 1rem; line-height: 1.6; background-color: #040914; color: #e2e8f0; }
+a { color: #22d3ee; }
+h1 { font-size: 2rem; color: white; margin-bottom: 0.5rem; }
+h2 { font-size: 1.4rem; color: white; margin: 2rem 0 1rem; }
+h3 { font-size: 1.05rem; color: white; margin-bottom: 0.4rem; }
+p { margin-bottom: 0.8rem; }
+ul, ol { margin: 0 0 1rem 1.5rem; }
+li { margin-bottom: 0.4rem; }
+code, kbd { padding: 0 0.3rem; background-color: #19315c; border-radius: 4px; }
+
+/* ============ 2. Emergency ribbon (Flexbox + gradient) ============ */
+.ribbon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; padding: 0.5rem 4%; font-size: 0.9rem; color: #fecaca; background: linear-gradient(90deg, #450a0a, #7f1d1d); }
+.ribbon a { color: #fcd34d; }
+
+/* ============ 3. Header and navigation bar ============ */
+header { position: sticky; top: 0; z-index: 50; background-color: #091326; border-bottom: 1px solid #19315c; }
+.navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 0.6rem 4%; }
+.brand { color: white; font-size: 1.2rem; font-weight: bold; text-decoration: none; }
+.brand span { color: #22d3ee; }
+.brand img { vertical-align: middle; }
+#menu-toggle { display: none; }
+.hamburger { display: none; font-size: 1.6rem; cursor: pointer; }
+.menu { display: flex; align-items: center; gap: 0.3rem; margin: 0; list-style: none; }
+.menu li { margin: 0; }
+.menu a, .menu .dropdown > span { display: block; padding: 0.4rem 0.8rem; color: #e2e8f0; text-decoration: none; border-radius: 20px; cursor: pointer; transition: background-color 0.3s; }
+.menu a:hover, .menu .dropdown > span:hover, .menu .dropdown > span:focus { color: #22d3ee; background-color: #19315c; }
+.menu .btn-red, .menu .btn-red:hover { color: white; background-color: #dc2626; }
+.menu .btn-red:hover { background-color: #ef4444; }
+
+/* Dropdown menus: pure CSS using :hover and :focus-within */
+.dropdown { position: relative; }
+.dropdown > span::after { content: " \25BE"; }
+.dropdown-menu { display: none; position: absolute; top: 100%; left: 0; min-width: 270px; margin: 0; padding: 0.4rem; list-style: none; background-color: #091326; border: 1px solid #19315c; border-radius: 8px; }
+.dropdown:hover .dropdown-menu, .dropdown:focus-within .dropdown-menu { display: block; }
+.dropdown-menu a { border-radius: 6px; }
+.menu li:nth-last-child(2) .dropdown-menu { left: auto; right: 0; }
+
+/* ============ 4. Main content area (full width) ============ */
+main { padding: 1.5rem 4% 2rem; animation: fadeIn 0.5s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.page-no { color: #22d3ee; font-size: 0.85rem; }
+.lead { max-width: 75ch; margin-bottom: 1.5rem; font-size: 1.15rem; }
+.breadcrumb { display: flex; flex-wrap: wrap; margin: 0 0 0.8rem; font-size: 0.9rem; list-style: none; }
+.breadcrumb li { margin: 0; }
+.breadcrumb li + li::before { content: "/"; padding: 0 0.5rem; color: #64748b; }
+
+/* ============ 5. Buttons ============ */
+.btn { display: inline-block; padding: 0.5rem 1.2rem; font-size: 1rem; text-decoration: none; border: 1px solid transparent; border-radius: 6px; cursor: pointer; transition: transform 0.2s, background-color 0.3s; }
+.btn:hover { transform: translateY(-2px); }
+.btn-cyan { color: #040914; background-color: #22d3ee; }
+.btn-cyan:hover { background-color: #67e8f9; }
+.btn-red { color: white; background-color: #dc2626; }
+.btn-outline { color: #22d3ee; background: none; border-color: #22d3ee; }
+.btn-outline:hover { color: #040914; background-color: #22d3ee; }
+
+/* ============ 6. Hero ============ */
+.hero { margin-bottom: 1.5rem; padding: 3rem 1.5rem; text-align: center; background: linear-gradient(135deg, #091326, #19315c); border: 1px solid #19315c; border-radius: 10px; }
+.hero h1 { font-size: 2.6rem; }
+.hero h1 span { color: #22d3ee; }
+.hero .lead { margin: 0.8rem auto 1.5rem; }
+.hero .btn { margin: 0 0.3rem; }
+
+/* ============ 7. Cards (Flexbox + hover transform) ============ */
+.cards { display: flex; flex-wrap: wrap; gap: 1rem 1%; }
+.card { padding: 1.2rem; background-color: #10203d; border: 1px solid #19315c; border-radius: 10px; transition: transform 0.3s, border-color 0.3s; }
+.card p, .card ul { margin-bottom: 0; font-size: 0.9rem; }
+.card h2 { margin: 0 0 0.8rem; font-size: 1.2rem; }
+.cols-2 .card { width: 49.5%; }
+.cols-3 .card { width: 32.6%; }
+.cols-4 .card { width: 24.2%; }
+.cols-5 .card { width: 19.1%; }
+.link-card { text-decoration: none; color: #e2e8f0; }
+.link-card small { color: #22d3ee; }
+.link-card:hover { transform: translateY(-5px); border-color: #22d3ee; }
+
+/* ============ 8. Lists, tables, alerts, details ============ */
+.check { margin-left: 0; list-style: none; }
+.check li::before { content: "\2714\00a0"; color: #22d3ee; }
+.table-wrap { margin-bottom: 1rem; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background-color: #10203d; }
+th, td { padding: 0.6rem 0.8rem; text-align: left; vertical-align: top; border: 1px solid #19315c; }
+th { color: white; background-color: #19315c; }
+tr:nth-child(even) td { background-color: #0d1a33; }
+.alert { margin-bottom: 1.2rem; padding: 1rem 1.2rem; border-left: 5px solid; border-radius: 6px; }
+.alert-warning { background-color: #3b2a05; border-color: #fbbf24; }
+.alert-danger { background-color: #450a0a; border-color: #ef4444; }
+.big { font-size: 1.4rem; }
+details { margin-bottom: 0.6rem; padding: 0.8rem 1rem; background-color: #10203d; border: 1px solid #19315c; border-radius: 6px; }
+details[open] { border-color: #22d3ee; }
+summary { font-weight: bold; cursor: pointer; }
+details p { margin: 0.6rem 0 0; }
+.email-sample { margin-bottom: 1rem; font-family: "Courier New", monospace; }
+
+/* ============ 9. Forms ============ */
+form label { display: block; margin: 1rem 0 0.3rem; font-weight: bold; }
+input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 0.6rem; font-size: 1rem; color: white; background-color: #040914; border: 2px solid #19315c; border-radius: 6px; }
+input:focus, select:focus, textarea:focus { border-color: #22d3ee; outline: none; }
+input:focus:invalid { border-color: #ef4444; }
+.habit { margin: 0 0 0.5rem; font-weight: normal; }
+.habit input { margin-right: 0.5rem; }
+.note { color: #94a3b8; font-size: 0.85rem; }
+.buttons { margin-top: 1.2rem; }
+.buttons .btn { margin-right: 0.5rem; }
+.two-col { display: flex; flex-wrap: wrap; gap: 2rem; }
+.two-col h2 { margin-top: 0; }
+.form-col { flex: 2 1 400px; }
+.info-col { flex: 1 1 300px; }
+
+/* ============ 10. Pager and footer ============ */
+.pager { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 2.5rem 0 1rem; }
+footer { padding: 1.5rem 4%; font-size: 0.9rem; background-color: #091326; border-top: 1px solid #19315c; }
+.footer-top { display: flex; flex-wrap: wrap; gap: 2rem; }
+.footer-about { flex: 1 1 260px; }
+.sitemap { display: flex; flex: 3 1 400px; flex-wrap: wrap; margin: 0; list-style: none; }
+.sitemap li { width: 33%; }
+.credit { margin: 1.5rem 0 0; text-align: center; color: #94a3b8; }
+
+/* ============ 11. Responsive design (media queries) ============ */
+@media (max-width: 1100px) {
+  .cols-4 .card, .cols-5 .card { width: 32.6%; }
+}
+@media (max-width: 900px) {
+  .hamburger { display: block; }
+  .menu { display: none; flex-direction: column; align-items: stretch; width: 100%; max-height: 70vh; margin-top: 0.6rem; overflow-y: auto; }
+  #menu-toggle:checked ~ .menu { display: flex; }
+  .dropdown-menu { display: block; position: static; min-width: 0; border: none; }
+  .cols-3 .card, .cols-4 .card, .cols-5 .card { width: 49.5%; }
+}
+@media (max-width: 560px) {
+  h1, .hero h1 { font-size: 1.6rem; }
+  .cols-2 .card, .cols-3 .card, .cols-4 .card, .cols-5 .card { width: 100%; }
+  .sitemap li { width: 50%; }
+  .pager .btn { width: 100%; text-align: center; }
+}
+
+/* ============ 12. Print ============ */
+@media print {
+  .ribbon, header, footer, .pager { display: none; }
+  body { color: black; background: white; }
+  h1, h2, h3, th { color: black; }
+  .card, details, table, th { background: white; border: 1px solid #999; }
+}
